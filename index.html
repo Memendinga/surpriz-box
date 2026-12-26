@@ -85,60 +85,89 @@ legend{font:700 18px "Bricolage Grotesque",sans-serif;padding:0;margin-bottom:8p
 .qty output{min-width:20px;font-weight:700;font-size:18px}
 .it:not(.on) .less,.it:not(.on) output{display:none}
 .chip input:focus-visible+span{outline:3px solid var(--ink);outline-offset:3px}
-.hgrid{display:grid;gap:28px}
+.hgrid{display:grid;gap:18px}
 .hgrid>*{min-width:0}
-@media (min-width:900px){.hgrid{grid-template-columns:1fr 1fr;align-items:center}}
+.row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.sl{flex:0 0 100%;scroll-snap-align:start;background:#fff;border-radius:16px;overflow:hidden;color:inherit;text-decoration:none;display:flex;flex-direction:column}
+.sl img{display:block;width:100%;aspect-ratio:1000/1094;object-fit:cover}
+.sl .btn{border-radius:0;text-align:center;margin-top:auto}
+.cnav{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+.cnav button{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:#fff;color:var(--ink);font:700 20px/1 sans-serif;cursor:pointer;padding:0}
+.cnav button:disabled{opacity:.35;cursor:default}
+.dots{display:flex;gap:8px}
+.dots i{width:9px;height:9px;border-radius:50%;background:rgba(0,0,0,.3)}
+.dots i.on{background:var(--ink);width:22px;border-radius:5px}
+.ofs{display:grid;gap:26px 14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.of{display:flex;flex-direction:column}
+.ph{display:block;padding:0;border:0;background:none;cursor:zoom-in;border-radius:12px;overflow:hidden;margin-bottom:10px}
+.ph img{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:top}
+.of .price{font:800 22px/1.15 "Bricolage Grotesque",sans-serif;margin:0 0 4px}
+.of .price small{font-size:14px;font-weight:700}
+.of h3{font-size:18px;margin-bottom:6px}
+.of ul{margin:0 0 12px;padding-left:16px;font-size:15px;line-height:1.35;color:var(--muted)}
+.of li{margin-bottom:3px}
+.of .btn{margin-top:auto;text-align:center;padding:12px 8px}
+.it img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:9px;margin-bottom:10px}
+.it svg{margin-top:auto}
+.it h4{margin-top:auto}.it svg+h4,.it img+h4{margin-top:0}
+.comp{display:grid;gap:16px}
+.comp>img{display:block;width:100%;height:auto;border-radius:14px}
+dialog{border:0;padding:0;background:none;max-width:min(96vw,720px);max-height:96vh}
+dialog::backdrop{background:rgba(0,0,0,.82)}
+dialog img{display:block;max-width:100%;max-height:82vh;margin:auto;border-radius:12px}
+dialog button{display:block;margin:12px auto 4px;background:#fff;color:#141414;border:0;border-radius:10px;font:700 17px "Source Sans 3",sans-serif;padding:12px 26px;cursor:pointer}
+@media (min-width:700px){.ofs{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 20px}}
+@media (min-width:900px){.hgrid{grid-template-columns:1fr 1fr;align-items:center;gap:40px}.hgrid .une{order:2}.comp{grid-template-columns:2fr 3fr;align-items:start}.wabar{display:none}}
 @media (max-width:899px){
-header{padding:18px 0 26px}
-.hl{display:contents}
-.hgrid{gap:14px}
-.hgrid .logo{order:1;height:64px;margin-bottom:0;justify-self:start}
-.hgrid .tag{order:2;margin:0}
-.hgrid h1{order:3;font-size:27px;max-width:none}
-.hgrid .hr{order:4}
-.hl>p{order:5;margin:4px 0 0}
-.hl>.ctas{order:6}
+header{padding:14px 0 28px}
+.hl .logo{display:none}
+.hl p{margin:10px 0 16px}
+h1{font-size:28px;max-width:none}
 body{padding-bottom:74px}
 .wabar{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;display:flex;align-items:center;justify-content:center;gap:10px;background:#1FA855;color:#fff;font:700 17px "Source Sans 3",sans-serif;text-decoration:none;padding:14px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 }
-@media (min-width:900px){.wabar{display:none}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="hgrid"><div class="hl">
-<img class="logo" src="img/logo.png" alt="Surpriz Box">
-<p class="tag">Le plaisir d'offrir</p>
+<header><div class="wrap"><div class="hgrid">
+<div class="une" role="region" aria-label="À la une"><div class="row"><a class="sl" href="https://wa.me/242065447330?text=Bonjour%20Surpriz%20Box%2C%20je%20souhaite%20offrir%20une%20surprise%20inoubliable." aria-label="Commander mon panier sur WhatsApp"><img src="img/une-surprise-inoubliable.jpg" alt="Offrez une surprise inoubliable : un panier cadeau élégant, personnalisé et livré à tout moment" loading="eager"><span class="btn">Commander mon panier</span></a><a class="sl" href="https://wa.me/242065447330?text=Bonjour%20Surpriz%20Box%2C%20je%20souhaite%20commander%20un%20bouquet%20d%27argent%20pour%20les%20f%C3%AAtes." aria-label="Commander mon bouquet d'argent sur WhatsApp"><img src="img/une-bouquet-argent-fetes.jpg" alt="Offrez un bouquet d'argent à l'occasion des fêtes : anniversaire, mariage, fêtes de fin d'année, toute occasion spéciale" loading="lazy"><span class="btn">Commander mon bouquet d'argent</span></a><a class="sl" href="https://wa.me/242065447330?text=Bonjour%20Surpriz%20Box%2C%20je%20souhaite%20faire%20livrer%20une%20surprise." aria-label="Faire livrer une surprise sur WhatsApp"><img src="img/une-livraison.jpg" alt="Surpriz Box : faites plaisir sans vous déplacer, livraison directe" loading="lazy"><span class="btn">Faire livrer une surprise</span></a></div>
+<div class="cnav"><button type="button" id="cprev" aria-label="Affiche précédente">‹</button><div class="dots" id="cdots"></div><button type="button" id="cnext" aria-label="Affiche suivante">›</button></div></div>
+<div class="hl"><img class="logo" src="img/logo.png" alt="Surpriz Box">
 <h1>Faites plaisir à vos proches avec une surprise sur mesure.</h1>
 <p>Panier, gâteau, fleurs, peluche, cadeau personnalisé, musiciens : nous préparons votre surprise et nous la livrons à Brazzaville.</p>
-<div class="ctas"><a class="btn" href="#composer">Composer ma surprise</a><a class="btn alt" href="#box">Voir les formules</a><a class="btn alt" href="#boutique">Voir la boutique</a></div>
-</div>
-<img class="hr hero" src="img/accueil-surprise.jpg" width="1155" height="984" alt="Panier cadeau, gâteau d'anniversaire, paquets et saxophoniste">
+<div class="ctas"><a class="btn" href="#offres">Voir les offres</a><a class="btn alt" href="#composer">Composer ma surprise</a><a class="btn alt" href="#boutique">Voir la boutique</a></div></div>
 </div></div></header>
 
-<section id="box"><div class="wrap">
-<h2>Nos formules surprise</h2>
-<p class="lead">Choisissez votre formule, nous nous occupons du reste : préparation, livraison et animation sur place.</p>
-<div class="grid">
-<div class="card offer"><h3>Box 1</h3><p class="price">40 000 <small>FCFA</small></p><ul><li>1 panier d'assortiment de fruits et sucreries</li><li>1 bouteille de vin</li><li>Animation</li></ul><a class="btn" href="https://wa.me/242065447330?text=Bonjour%2C%20je%20souhaite%20commander%20la%20Box%201%20%C3%A0%2040%20000%20FCFA.">Commander</a></div>
-<div class="card offer"><h3>Box 2</h3><p class="price">60 000 <small>FCFA</small></p><ul><li>1 panier d'assortiment de fruits et sucreries</li><li>1 bouteille de vin</li><li>Animation</li><li>1 portrait ou 1 gâteau d'anniversaire</li></ul><a class="btn" href="https://wa.me/242065447330?text=Bonjour%2C%20je%20souhaite%20commander%20la%20Box%202%20%C3%A0%2060%20000%20FCFA.">Commander</a></div>
-<div class="card offer"><span class="badge">La plus complète</span><h3>Box 3</h3><p class="price">80 000 <small>FCFA</small></p><ul><li>1 panier d'assortiment de fruits et sucreries</li><li>1 bouteille de vin</li><li>Animation</li><li>1 gâteau d'anniversaire</li><li>1 cadeau personnalisé : coussin, tasse, portrait A3 ou t-shirt</li></ul><a class="btn" href="https://wa.me/242065447330?text=Bonjour%2C%20je%20souhaite%20commander%20la%20Box%203%20%C3%A0%2080%20000%20FCFA.">Commander</a></div>
-<div class="card offer"><h3>Célébration avec animation</h3><p class="price">35 000 <small>FCFA</small></p><ul><li>Gâteau d'anniversaire</li><li>Animation avec musiciens</li><li>Discours</li></ul><a class="btn" href="https://wa.me/242065447330?text=Bonjour%2C%20je%20souhaite%20commander%20l%27offre%20C%C3%A9l%C3%A9bration%20avec%20animation%20%C3%A0%2035%20000%20FCFA.">Commander</a></div>
-<div class="card offer"><h3>Offre spéciale</h3><p class="price">50 000 <small>FCFA</small></p><ul><li>Gâteau d'anniversaire</li><li>1 portrait A3</li><li>Animation avec musiciens</li></ul><a class="btn" href="https://wa.me/242065447330?text=Bonjour%2C%20je%20souhaite%20commander%20l%27Offre%20sp%C3%A9ciale%20%C3%A0%2050%20000%20FCFA.">Commander</a></div>
-<div class="card offer"><h3>Bouquet d'argent</h3><p class="price"><small>à partir de</small> 15 000 <small>FCFA</small></p><ul><li>Un bouquet composé de billets, monté selon le montant de votre choix</li></ul><a class="btn" href="https://wa.me/242065447330?text=Bonjour%2C%20je%20souhaite%20commander%20un%20bouquet%20d%27argent.">Commander</a></div>
+<section id="offres"><div class="wrap">
+<h2>Nos offres surprise</h2>
+<p class="lead">Classées du plus petit prix au plus élevé. Touchez une image pour l'agrandir.</p>
+<div class="ofs">
+<article class="of"><button type="button" class="ph" aria-label="Agrandir l'image : Box personnalisée des fêtes"><img src="img/offre-box-fetes.jpg" alt="Box personnalisée des fêtes, 15 000 FCFA" loading="lazy"></button><p class="price">15 000 <small>FCFA</small></p><h3>Box personnalisée des fêtes</h3><ul><li>Portrait A3</li><li>Tasse personnalisée</li><li>T-shirt personnalisé</li></ul><a class="btn" href="https://wa.me/242065447330?text=Bonjour%20Surpriz%20Box%2C%20je%20souhaite%20commander%20l%27offre%20%C2%AB%20Box%20personnalis%C3%A9e%20des%20f%C3%AAtes%20%C2%BB%20%C3%A0%2015%20000%20FCFA.">Commander</a></article>
+<article class="of"><button type="button" class="ph" aria-label="Agrandir l'image : Bouquet d'argent"><img src="img/offre-bouquet-argent.jpg" alt="Bouquet d'argent, à partir de 15 000 FCFA" loading="lazy"></button><p class="price"><small>à partir de</small> 15 000 <small>FCFA</small></p><h3>Bouquet d'argent</h3><ul><li>Billets montés en bouquet, selon le montant de votre choix</li></ul><a class="btn" href="https://wa.me/242065447330?text=Bonjour%20Surpriz%20Box%2C%20je%20souhaite%20commander%20l%27offre%20%C2%AB%20Bouquet%20d%27argent%20%C2%BB%20%C3%A0%20partir%20de%2015%20000%20FCFA.">Commander</a></article>
+<article class="of"><button type="button" class="ph" aria-label="Agrandir l'image : Anniversaire en musique"><img src="img/offre-anniversaire-musique.jpg" alt="Anniversaire en musique, 35 000 FCFA" loading="lazy"></button><p class="price">35 000 <small>FCFA</small></p><h3>Anniversaire en musique</h3><ul><li>Gâteau d'anniversaire</li><li>Animation avec musiciens</li><li>Discours</li></ul><a class="btn" href="https://wa.me/242065447330?text=Bonjour%20Surpriz%20Box%2C%20je%20souhaite%20commander%20l%27offre%20%C2%AB%20Anniversaire%20en%20musique%20%C2%BB%20%C3%A0%2035%20000%20FCFA.">Commander</a></article>
+<article class="of"><button type="button" class="ph" aria-label="Agrandir l'image : Panier garni en musique"><img src="img/offre-panier-garni-musique.jpg" alt="Panier garni en musique, 40 000 FCFA" loading="lazy"></button><p class="price">40 000 <small>FCFA</small></p><h3>Panier garni en musique</h3><ul><li>Panier garni</li><li>Animation au saxophone</li><li>Discours</li></ul><a class="btn" href="https://wa.me/242065447330?text=Bonjour%20Surpriz%20Box%2C%20je%20souhaite%20commander%20l%27offre%20%C2%AB%20Panier%20garni%20en%20musique%20%C2%BB%20%C3%A0%2040%20000%20FCFA.">Commander</a></article>
+<article class="of"><button type="button" class="ph" aria-label="Agrandir l'image : Cadeaux personnalisés en musique"><img src="img/offre-cadeaux-personnalises.jpg" alt="Cadeaux personnalisés en musique, 40 000 FCFA" loading="lazy"></button><p class="price">40 000 <small>FCFA</small></p><h3>Cadeaux personnalisés en musique</h3><ul><li>Tasse personnalisée</li><li>Portrait encadré</li><li>Sac personnalisé</li><li>Saxophoniste</li><li>Discours</li></ul><a class="btn" href="https://wa.me/242065447330?text=Bonjour%20Surpriz%20Box%2C%20je%20souhaite%20commander%20l%27offre%20%C2%AB%20Cadeaux%20personnalis%C3%A9s%20en%20musique%20%C2%BB%20%C3%A0%2040%20000%20FCFA.">Commander</a></article>
+<article class="of"><button type="button" class="ph" aria-label="Agrandir l'image : Faites vibrer la fête"><img src="img/offre-faites-vibrer.jpg" alt="Faites vibrer la fête, 40 000 FCFA" loading="lazy"></button><p class="price">40 000 <small>FCFA</small></p><h3>Faites vibrer la fête</h3><ul><li>Portrait A3</li><li>Tasse personnalisée</li><li>T-shirt personnalisé</li><li>Saxophoniste</li></ul><a class="btn" href="https://wa.me/242065447330?text=Bonjour%20Surpriz%20Box%2C%20je%20souhaite%20commander%20l%27offre%20%C2%AB%20Faites%20vibrer%20la%20f%C3%AAte%20%C2%BB%20%C3%A0%2040%20000%20FCFA.">Commander</a></article>
+<article class="of"><button type="button" class="ph" aria-label="Agrandir l'image : Panier et portrait en musique"><img src="img/offre-offre-panier-portrait.jpg" alt="Panier et portrait en musique, 50 000 FCFA" loading="lazy"></button><p class="price">50 000 <small>FCFA</small></p><h3>Panier et portrait en musique</h3><ul><li>Panier garni de sucreries et apéritifs</li><li>Portrait A3</li><li>Bouteille de vin</li><li>Animation avec musiciens</li></ul><a class="btn" href="https://wa.me/242065447330?text=Bonjour%20Surpriz%20Box%2C%20je%20souhaite%20commander%20l%27offre%20%C2%AB%20Panier%20et%20portrait%20en%20musique%20%C2%BB%20%C3%A0%2050%20000%20FCFA.">Commander</a></article>
+<article class="of"><button type="button" class="ph" aria-label="Agrandir l'image : Anniversaire avec portrait"><img src="img/offre-anniversaire-portrait.jpg" alt="Anniversaire avec portrait, 50 000 FCFA" loading="lazy"></button><p class="price">50 000 <small>FCFA</small></p><h3>Anniversaire avec portrait</h3><ul><li>Gâteau d'anniversaire</li><li>Portrait personnalisé A3</li><li>Animation avec musiciens</li></ul><a class="btn" href="https://wa.me/242065447330?text=Bonjour%20Surpriz%20Box%2C%20je%20souhaite%20commander%20l%27offre%20%C2%AB%20Anniversaire%20avec%20portrait%20%C2%BB%20%C3%A0%2050%20000%20FCFA.">Commander</a></article>
+<article class="of"><button type="button" class="ph" aria-label="Agrandir l'image : Surprise en musique"><img src="img/offre-surprise-musique.jpg" alt="Surprise en musique, 55 000 FCFA" loading="lazy"></button><p class="price">55 000 <small>FCFA</small></p><h3>Surprise en musique</h3><ul><li>Gâteau d'anniversaire</li><li>Panier garni</li><li>Saxophoniste</li><li>Discours</li></ul><a class="btn" href="https://wa.me/242065447330?text=Bonjour%20Surpriz%20Box%2C%20je%20souhaite%20commander%20l%27offre%20%C2%AB%20Surprise%20en%20musique%20%C2%BB%20%C3%A0%2055%20000%20FCFA.">Commander</a></article>
+<article class="of"><button type="button" class="ph" aria-label="Agrandir l'image : Baby Box"><img src="img/offre-baby-box.jpg" alt="Baby Box, 60 000 FCFA" loading="lazy"></button><p class="price">60 000 <small>FCFA</small></p><h3>Baby Box</h3><ul><li>Panier spécial bébé</li><li>Livré par nos musiciens</li></ul><a class="btn" href="https://wa.me/242065447330?text=Bonjour%20Surpriz%20Box%2C%20je%20souhaite%20commander%20l%27offre%20%C2%AB%20Baby%20Box%20%C2%BB%20%C3%A0%2060%20000%20FCFA.">Commander</a></article>
+<article class="of"><button type="button" class="ph" aria-label="Agrandir l'image : La box complète"><img src="img/accueil-surprise.jpg" alt="La box complète, 80 000 FCFA" loading="lazy"></button><p class="price">80 000 <small>FCFA</small></p><h3>La box complète</h3><ul><li>Panier de fruits et sucreries</li><li>Bouteille de vin</li><li>Gâteau d'anniversaire</li><li>Cadeau personnalisé : coussin, tasse, portrait A3 ou t-shirt</li><li>Animation</li></ul><a class="btn" href="https://wa.me/242065447330?text=Bonjour%20Surpriz%20Box%2C%20je%20souhaite%20commander%20l%27offre%20%C2%AB%20La%20box%20compl%C3%A8te%20%C2%BB%20%C3%A0%2080%20000%20FCFA.">Commander</a></article>
 </div>
 </div></section>
 
 <section id="composer" class="tint"><div class="wrap">
 <h2>Composez votre surprise</h2>
-<p class="lead">Touchez tout ce qui vous plaît. Votre demande arrive sur WhatsApp, et nous vous répondons avec le prix.</p>
-<div class="devis">
-<fieldset><legend>À offrir</legend><div class="chips"><label class="chip"><input type="checkbox" name="i" value="Panier de fruits et sucreries"><span>Panier de fruits et sucreries</span></label><label class="chip"><input type="checkbox" name="i" value="Bouteille de vin"><span>Bouteille de vin</span></label><label class="chip"><input type="checkbox" name="i" value="Gâteau d'anniversaire"><span>Gâteau d'anniversaire</span></label><label class="chip"><input type="checkbox" name="i" value="Bouquet d'argent"><span>Bouquet d'argent</span></label><label class="chip"><input type="checkbox" name="i" value="Bouquet de fleurs artificielles"><span>Bouquet de fleurs artificielles</span></label><label class="chip"><input type="checkbox" name="i" value="Peluche"><span>Peluche</span></label><label class="chip"><input type="checkbox" name="i" value="Boîte cadeau"><span>Boîte cadeau</span></label></div></fieldset><fieldset><legend>À personnaliser (nom, photo, message)</legend><div class="chips"><label class="chip"><input type="checkbox" name="i" value="Portrait (personnalisé)"><span>Portrait</span></label><label class="chip"><input type="checkbox" name="i" value="Cœur à poser (personnalisé)"><span>Cœur à poser</span></label><label class="chip"><input type="checkbox" name="i" value="T-shirt (personnalisé)"><span>T-shirt</span></label><label class="chip"><input type="checkbox" name="i" value="Casquette (personnalisé)"><span>Casquette</span></label><label class="chip"><input type="checkbox" name="i" value="Tasse (personnalisé)"><span>Tasse</span></label><label class="chip"><input type="checkbox" name="i" value="Coussin (personnalisé)"><span>Coussin</span></label><label class="chip"><input type="checkbox" name="i" value="Collier (personnalisé)"><span>Collier</span></label><label class="chip"><input type="checkbox" name="i" value="Carte de vœux (personnalisé)"><span>Carte de vœux</span></label><label class="chip"><input type="checkbox" name="i" value="Autre objet (personnalisé)"><span>Autre objet</span></label></div></fieldset><fieldset><legend>Animation</legend><div class="chips"><label class="chip"><input type="checkbox" name="i" value="Animation avec musiciens"><span>Musiciens</span></label><label class="chip"><input type="checkbox" name="i" value="Discours"><span>Discours</span></label><label class="chip"><input type="checkbox" name="i" value="Bombe surprise à confettis"><span>Bombe surprise à confettis</span></label></div></fieldset><fieldset><legend>L'occasion</legend><div class="chips"><label class="chip"><input type="radio" name="o" value="Anniversaire"><span>Anniversaire</span></label><label class="chip"><input type="radio" name="o" value="Demande en mariage"><span>Demande en mariage</span></label><label class="chip"><input type="radio" name="o" value="Départ à la retraite"><span>Départ à la retraite</span></label><label class="chip"><input type="radio" name="o" value="Diplôme"><span>Diplôme</span></label><label class="chip"><input type="radio" name="o" value="Fête des pères"><span>Fête des pères</span></label><label class="chip"><input type="radio" name="o" value="Annonce particulière"><span>Annonce particulière</span></label><label class="chip"><input type="radio" name="o" value="Autre occasion"><span>Autre occasion</span></label></div></fieldset>
+<p class="lead">Vous ne trouvez pas votre offre ? Touchez tout ce qui vous plaît. Votre demande arrive sur WhatsApp, et nous vous répondons avec le prix.</p>
+<div class="comp"><img src="img/evenements-sur-mesure.jpg" alt="Événements surprises sur mesure : anniversaire, départ en retraite, demande en mariage, annonce particulière, fête des pères, diplôme" loading="lazy"><div class="devis">
+<fieldset><legend>À offrir</legend><div class="chips"><label class="chip"><input type="checkbox" name="i" value="Panier de fruits et sucreries"><span>Panier de fruits et sucreries</span></label><label class="chip"><input type="checkbox" name="i" value="Bouteille de vin"><span>Bouteille de vin</span></label><label class="chip"><input type="checkbox" name="i" value="Gâteau d'anniversaire"><span>Gâteau d'anniversaire</span></label><label class="chip"><input type="checkbox" name="i" value="Bouquet d'argent"><span>Bouquet d'argent</span></label><label class="chip"><input type="checkbox" name="i" value="Bouquet de fleurs artificielles"><span>Bouquet de fleurs artificielles</span></label><label class="chip"><input type="checkbox" name="i" value="Peluche"><span>Peluche</span></label><label class="chip"><input type="checkbox" name="i" value="Cadeau personnalisé"><span>Cadeau personnalisé</span></label><label class="chip"><input type="checkbox" name="i" value="Panier bébé"><span>Panier bébé</span></label></div></fieldset><fieldset><legend>Animation</legend><div class="chips"><label class="chip"><input type="checkbox" name="i" value="Animation avec musiciens"><span>Musiciens</span></label><label class="chip"><input type="checkbox" name="i" value="Discours"><span>Discours</span></label><label class="chip"><input type="checkbox" name="i" value="Bombe surprise à confettis"><span>Bombe surprise à confettis</span></label></div></fieldset><fieldset><legend>L'occasion</legend><div class="chips"><label class="chip"><input type="radio" name="o" value="Anniversaire"><span>Anniversaire</span></label><label class="chip"><input type="radio" name="o" value="Naissance"><span>Naissance</span></label><label class="chip"><input type="radio" name="o" value="Mariage"><span>Mariage</span></label><label class="chip"><input type="radio" name="o" value="Demande en mariage"><span>Demande en mariage</span></label><label class="chip"><input type="radio" name="o" value="Départ à la retraite"><span>Départ à la retraite</span></label><label class="chip"><input type="radio" name="o" value="Diplôme"><span>Diplôme</span></label><label class="chip"><input type="radio" name="o" value="Fête des pères"><span>Fête des pères</span></label><label class="chip"><input type="radio" name="o" value="Annonce particulière"><span>Annonce particulière</span></label><label class="chip"><input type="radio" name="o" value="Remerciement"><span>Remerciement</span></label><label class="chip"><input type="radio" name="o" value="Fêtes de fin d'année"><span>Fêtes de fin d'année</span></label><label class="chip"><input type="radio" name="o" value="Autre occasion"><span>Autre occasion</span></label></div></fieldset>
 <label class="q"><span>Date souhaitée</span><input id="d" type="date"></label>
 <label class="q"><span>Quartier de livraison</span><input id="l" type="text" placeholder="Ex. : Moungali, Bacongo, Talangaï…"></label>
 <label class="q"><span>Votre idée (facultatif)</span><input id="n" type="text" placeholder="Ex. : surprise au bureau à midi"></label>
 <a class="btn" id="go" href="#composer">Envoyer ma demande</a>
 <p id="msg" role="status"></p>
-</div>
+</div></div>
 </div></section>
 
 <section id="boutique"><div class="wrap">
@@ -146,31 +175,22 @@ body{padding-bottom:74px}
 <p class="lead">Touchez + pour choisir vos articles, puis envoyez votre commande. Nous vous répondons sur WhatsApp avec les prix et les modèles disponibles.</p>
 <h3 class="sub">Objets à personnaliser</h3>
 <div class="shop"><div class="it" data-n="Cœur à poser"><svg viewBox="0 0 64 64" stroke="#141414" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="#FEC303" d="M32 46C14 34 12 25 14 19c3-8 14-8 18 1 4-9 15-9 18-1 2 6 0 15-18 27z"/><path fill="#fff" d="M18 50h28v6H18z"/><path d="M32 46v4"/></svg><h4>Cœur à poser</h4><p>Pour la table ou le bureau</p><div class="qty"><button type="button" class="less" aria-label="Retirer : Cœur à poser">−</button><output>0</output><button type="button" class="more" aria-label="Ajouter : Cœur à poser">+</button></div></div>
-<div class="it" data-n="T-shirt"><svg viewBox="0 0 64 64" stroke="#141414" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="#FEC303" d="M23 10 8 18l5 12 6-3v27h26V27l6 3 5-12-15-8c-2 6-16 6-18 0z"/></svg><h4>T-shirt</h4><p>Photo, nom ou message</p><div class="qty"><button type="button" class="less" aria-label="Retirer : T-shirt">−</button><output>0</output><button type="button" class="more" aria-label="Ajouter : T-shirt">+</button></div></div>
+<div class="it" data-n="T-shirt"><img src="img/b-tshirt.jpg" alt="" loading="lazy"><h4>T-shirt</h4><p>Photo, nom ou message</p><div class="qty"><button type="button" class="less" aria-label="Retirer : T-shirt">−</button><output>0</output><button type="button" class="more" aria-label="Ajouter : T-shirt">+</button></div></div>
 <div class="it" data-n="Casquette"><svg viewBox="0 0 64 64" stroke="#141414" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="#FEC303" d="M10 38c0-26 38-28 40-2z"/><path fill="#fff" d="M10 38c14-5 28-5 40-2 6 2 9 5 9 9-14-5-34-5-48 0z"/><path d="M30 18v-3"/></svg><h4>Casquette</h4><p>Nom, logo ou message</p><div class="qty"><button type="button" class="less" aria-label="Retirer : Casquette">−</button><output>0</output><button type="button" class="more" aria-label="Ajouter : Casquette">+</button></div></div>
-<div class="it" data-n="Tasse"><svg viewBox="0 0 64 64" stroke="#141414" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="#fff" d="M44 24h6c9 0 9 18 0 18h-6"/><path fill="#FEC303" d="M12 16h32v30c0 4-3 6-6 6H18c-3 0-6-2-6-6z"/></svg><h4>Tasse</h4><p>Photo, nom ou message</p><div class="qty"><button type="button" class="less" aria-label="Retirer : Tasse">−</button><output>0</output><button type="button" class="more" aria-label="Ajouter : Tasse">+</button></div></div>
+<div class="it" data-n="Tasse"><img src="img/b-tasse.jpg" alt="" loading="lazy"><h4>Tasse</h4><p>Photo, nom ou message</p><div class="qty"><button type="button" class="less" aria-label="Retirer : Tasse">−</button><output>0</output><button type="button" class="more" aria-label="Ajouter : Tasse">+</button></div></div>
 <div class="it" data-n="Coussin"><svg viewBox="0 0 64 64" stroke="#141414" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="#FEC303" d="M10 12c14 5 30 5 44 0-4 14-4 26 0 40-14-5-30-5-44 0 4-14 4-26 0-40z"/><path fill="#fff" d="M32 40c-9-6-9-14-4-14 3 0 4 3 4 3s1-3 4-3c5 0 5 8-4 14z"/></svg><h4>Coussin</h4><p>Photo, nom ou message</p><div class="qty"><button type="button" class="less" aria-label="Retirer : Coussin">−</button><output>0</output><button type="button" class="more" aria-label="Ajouter : Coussin">+</button></div></div>
 <div class="it" data-n="Collier"><svg viewBox="0 0 64 64" stroke="#141414" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="none" d="M12 8c0 22 10 30 20 34 10-4 20-12 20-34"/><circle fill="#FEC303" cx="32" cy="48" r="8"/></svg><h4>Collier</h4><p>À personnaliser</p><div class="qty"><button type="button" class="less" aria-label="Retirer : Collier">−</button><output>0</output><button type="button" class="more" aria-label="Ajouter : Collier">+</button></div></div>
-<div class="it" data-n="Portrait"><svg viewBox="0 0 64 64" stroke="#141414" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="#FEC303" d="M10 8h44v48H10z"/><path fill="#fff" d="M17 15h30v34H17z"/><circle fill="#FEC303" cx="32" cy="27" r="6"/><path fill="#FEC303" d="M20 49c0-16 24-16 24 0z"/></svg><h4>Portrait</h4><p>À partir de votre photo</p><div class="qty"><button type="button" class="less" aria-label="Retirer : Portrait">−</button><output>0</output><button type="button" class="more" aria-label="Ajouter : Portrait">+</button></div></div>
+<div class="it" data-n="Portrait"><img src="img/b-portrait.jpg" alt="" loading="lazy"><h4>Portrait</h4><p>À partir de votre photo</p><div class="qty"><button type="button" class="less" aria-label="Retirer : Portrait">−</button><output>0</output><button type="button" class="more" aria-label="Ajouter : Portrait">+</button></div></div>
+<div class="it" data-n="Sac"><img src="img/b-sac.jpg" alt="" loading="lazy"><h4>Sac</h4><p>Photo, nom ou message</p><div class="qty"><button type="button" class="less" aria-label="Retirer : Sac">−</button><output>0</output><button type="button" class="more" aria-label="Ajouter : Sac">+</button></div></div>
 <div class="it" data-n="Carte de vœux"><svg viewBox="0 0 64 64" stroke="#141414" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="#FEC303" d="M8 16h48v34H8z"/><path fill="none" d="m8 16 24 20 24-20"/></svg><h4>Carte de vœux</h4><p>Avec votre message</p><div class="qty"><button type="button" class="less" aria-label="Retirer : Carte de vœux">−</button><output>0</output><button type="button" class="more" aria-label="Ajouter : Carte de vœux">+</button></div></div></div>
 <h3 class="sub">Cadeaux et fête</h3>
-<div class="shop"><div class="it" data-n="Peluche"><svg viewBox="0 0 64 64" stroke="#141414" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle fill="#FEC303" cx="17" cy="17" r="8"/><circle fill="#FEC303" cx="47" cy="17" r="8"/><circle fill="#FEC303" cx="32" cy="32" r="22"/><ellipse fill="#fff" cx="32" cy="40" rx="9" ry="7"/><path d="M24 28v1M40 28v1M32 38v3"/></svg><h4>Peluche</h4><p>Plusieurs modèles</p><div class="qty"><button type="button" class="less" aria-label="Retirer : Peluche">−</button><output>0</output><button type="button" class="more" aria-label="Ajouter : Peluche">+</button></div></div>
-<div class="it" data-n="Bouquet de fleurs artificielles"><svg viewBox="0 0 64 64" stroke="#141414" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="#fff" d="m18 32 14 26 14-26z"/><circle fill="#FEC303" cx="20" cy="24" r="9"/><circle fill="#FEC303" cx="44" cy="24" r="9"/><circle fill="#FEC303" cx="32" cy="16" r="9"/><circle fill="#FEC303" cx="32" cy="31" r="8"/></svg><h4>Bouquet de fleurs artificielles</h4><p>Pour offrir ou décorer</p><div class="qty"><button type="button" class="less" aria-label="Retirer : Bouquet de fleurs artificielles">−</button><output>0</output><button type="button" class="more" aria-label="Ajouter : Bouquet de fleurs artificielles">+</button></div></div>
+<div class="shop"><div class="it" data-n="Coffret gourmand en cœur"><img src="img/b-coffret-coeur.jpg" alt="" loading="lazy"><h4>Coffret gourmand en cœur</h4><p>Rempli de chocolats</p><div class="qty"><button type="button" class="less" aria-label="Retirer : Coffret gourmand en cœur">−</button><output>0</output><button type="button" class="more" aria-label="Ajouter : Coffret gourmand en cœur">+</button></div></div>
+<div class="it" data-n="Peluche"><svg viewBox="0 0 64 64" stroke="#141414" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle fill="#FEC303" cx="17" cy="17" r="8"/><circle fill="#FEC303" cx="47" cy="17" r="8"/><circle fill="#FEC303" cx="32" cy="32" r="22"/><ellipse fill="#fff" cx="32" cy="40" rx="9" ry="7"/><path d="M24 28v1M40 28v1M32 38v3"/></svg><h4>Peluche</h4><p>Plusieurs modèles</p><div class="qty"><button type="button" class="less" aria-label="Retirer : Peluche">−</button><output>0</output><button type="button" class="more" aria-label="Ajouter : Peluche">+</button></div></div>
+<div class="it" data-n="Bouquet de fleurs artificielles"><img src="img/b-fleurs.jpg" alt="" loading="lazy"><h4>Bouquet de fleurs artificielles</h4><p>Pour offrir ou décorer</p><div class="qty"><button type="button" class="less" aria-label="Retirer : Bouquet de fleurs artificielles">−</button><output>0</output><button type="button" class="more" aria-label="Ajouter : Bouquet de fleurs artificielles">+</button></div></div>
 <div class="it" data-n="Boîte cadeau"><svg viewBox="0 0 64 64" stroke="#141414" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="#FEC303" d="M12 30h40v26H12z"/><path fill="#fff" d="M8 20h48v10H8zM28 20h8v36h-8z"/><path fill="none" d="M32 20c-14 0-14-14-6-13 5 1 6 13 6 13s1-12 6-13c8-1 8 13-6 13z"/></svg><h4>Boîte cadeau</h4><p>Pour présenter vos cadeaux</p><div class="qty"><button type="button" class="less" aria-label="Retirer : Boîte cadeau">−</button><output>0</output><button type="button" class="more" aria-label="Ajouter : Boîte cadeau">+</button></div></div>
 <div class="it" data-n="Bombe surprise à confettis"><svg viewBox="0 0 64 64" stroke="#141414" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="#FEC303" d="m8 56 14-32 18 18z"/><path d="M30 20c0-6 2-10 6-13M44 34c6 0 10-2 13-6M38 26l10-10M20 12v2M54 42v2M52 10v2"/></svg><h4>Bombe surprise à confettis</h4><p>Pour le grand moment</p><div class="qty"><button type="button" class="less" aria-label="Retirer : Bombe surprise à confettis">−</button><output>0</output><button type="button" class="more" aria-label="Ajouter : Bombe surprise à confettis">+</button></div></div></div>
 <p class="lead" style="margin:20px 0 14px">Vous cherchez un autre objet à personnaliser&nbsp;? Écrivez-nous, nous vous dirons si c'est possible.</p>
 <a class="btn" id="cart" href="https://wa.me/242065447330?text=Bonjour%20Surpriz%20Box%2C%20je%20cherche%20un%20objet%20de%20la%20boutique.">Écrire à la boutique</a>
-</div></section>
-
-<section><div class="wrap">
-<h2>Nos surprises en images</h2>
-<p class="lead">Paniers, box, gâteaux et animations signés Surpriz Box.</p>
-<div class="gal">
-<img src="img/surprise-sur-mesure.jpg" alt="Une femme découvre sa surprise Surpriz Box" loading="lazy">
-<img src="img/panier-surprise-affiche.jpg" alt="Offrez un panier surprise avec Surpriz Box" loading="lazy">
-<img src="img/celebration-animation.jpg" alt="Célébration avec animation à 35 000 FCFA" loading="lazy">
-<img src="img/offre-speciale.jpg" alt="Offre spéciale à 50 000 FCFA" loading="lazy">
-</div>
 </div></section>
 
 <section style="padding-top:0"><div class="wrap">
@@ -186,7 +206,7 @@ body{padding-bottom:74px}
 <section style="padding-top:0"><div class="wrap">
 <h2>Comment ça se passe</h2>
 <ol class="steps">
-<li>Vous choisissez une formule ou vous composez votre surprise.</li>
+<li>Vous choisissez une offre ou vous composez votre surprise.</li>
 <li>Vous nous écrivez sur WhatsApp avec la date, l'heure et le lieu.</li>
 <li>Nous confirmons la commande et les détails avec vous.</li>
 <li>Le jour J, nous livrons la surprise et l'animation sur place.</li>
@@ -210,6 +230,7 @@ body{padding-bottom:74px}
 <p>Surpriz Box sur Facebook, Instagram et TikTok</p>
 </div></footer>
 
+<dialog id="zoom" aria-label="Image agrandie"><img src="data:," alt=""><button type="button">Fermer</button></dialog>
 <a class="wabar" href="https://wa.me/242065447330?text=Bonjour%20Surpriz%20Box%2C%20je%20souhaite%20commander%20une%20surprise." aria-label="Commander sur WhatsApp"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Commander sur WhatsApp</a>
 
 <script>
@@ -240,6 +261,16 @@ cart.href=bar.href=u;cart.textContent=lab.textContent=t;bar.setAttribute('aria-l
 its.forEach(function(x){var o=x.querySelector('output');
 x.querySelector('.more').onclick=function(){o.textContent=+o.textContent+1;draw()};
 x.querySelector('.less').onclick=function(){o.textContent=Math.max(0,o.textContent-1);draw()}});
+})();
+(function(){
+var row=document.querySelector('.une .row'),c=row.children,d=document.getElementById('cdots'),p=document.getElementById('cprev'),n=document.getElementById('cnext');
+function st(){return c[1].offsetLeft-c[0].offsetLeft}
+function draw(){var k=Math.round(row.scrollLeft/st());d.innerHTML='';for(var i=0;i<c.length;i++){var e=document.createElement('i');if(i===k)e.className='on';d.appendChild(e)}p.disabled=k<=0;n.disabled=k>=c.length-1}
+p.onclick=function(){row.scrollBy({left:-st(),behavior:'smooth'})};n.onclick=function(){row.scrollBy({left:st(),behavior:'smooth'})};
+row.addEventListener('scroll',function(){clearTimeout(row._t);row._t=setTimeout(draw,60)});window.addEventListener('resize',draw);draw();
+var z=document.getElementById('zoom'),zi=z.querySelector('img');
+document.querySelectorAll('.ph').forEach(function(b){b.onclick=function(){var i=b.querySelector('img');zi.src=i.src;zi.alt=i.alt;z.showModal()}});
+z.onclick=function(e){if(e.target!==zi)z.close()};
 })();
 </script>
 </body>
