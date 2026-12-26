@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Surpriz Box – Surprises, location de matériel et goodies à Brazzaville</title>
-<meta name="description" content="Surpriz Box, Brazzaville : organisation de surprises sur mesure, box cadeaux, location de matériel de fête et goodies pour les entreprises. Commandez sur WhatsApp au 06 544 73 30.">
+<title>Surpriz Box – Surprises sur mesure à Brazzaville</title>
+<meta name="description" content="Surpriz Box, Brazzaville : surprises sur mesure, paniers, gâteaux, cadeaux personnalisés et animation avec musiciens. Commandez sur WhatsApp au 06 544 73 30.">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#FFFFFF;--ink:#141414;--yellow:#FEC303;--tint:#FFF6D9;--card:#FFFFFF;--line:#EED9A0;--muted:#55524A;--link:#141414}
@@ -63,25 +63,18 @@ footer a{color:var(--yellow)}
 .tint{background:var(--tint)}
 .gal{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
 .gal img{display:block;width:100%;height:auto;border-radius:12px}
-/* Offres du moment */
-.eyebrow{display:inline-block;background:var(--ink);color:var(--yellow);font:700 13px "Source Sans 3",sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;border-radius:20px;margin:0 0 12px}
-.sprow{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 8px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-.sprow::-webkit-scrollbar{display:none}
-.sp{flex:0 0 100%;margin:0;scroll-snap-align:start;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.12)}
-.sp img{display:block;width:100%;height:auto}
-.sp figcaption{padding:10px 12px 12px;color:var(--ink)}
-.sp strong{display:block;font:700 16px "Bricolage Grotesque",sans-serif}
-.sp span{display:block;color:var(--muted);font-size:14px;margin:2px 0 8px}
-.sp .btn{width:100%;text-align:center;font-size:15px;padding:10px 12px}
-.cnav{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
-.cnav button{width:42px;height:42px;border-radius:50%;border:2px solid var(--ink);background:#fff;color:var(--ink);font:700 20px/1 sans-serif;cursor:pointer}
-.cnav button:disabled{opacity:.35;cursor:default}
-.dots{display:flex;gap:8px}
-.dots i{width:9px;height:9px;border-radius:50%;background:rgba(0,0,0,.25);display:block}
-.dots i.on{background:var(--ink);width:22px;border-radius:5px}
+.hero{display:block;width:100%;height:auto;border-radius:16px}
+fieldset{border:0;padding:0;margin:0 0 20px;min-width:0}
+legend{font:700 18px "Bricolage Grotesque",sans-serif;padding:0;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;cursor:pointer}
+.chip input{position:absolute;opacity:0;width:100%;height:100%;margin:0;padding:0;cursor:pointer}
+.chip span{display:block;padding:11px 15px;border:2px solid var(--line);border-radius:24px;font-weight:600;font-size:16px;line-height:1.2}
+.chip input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--yellow)}
+.chip input:focus-visible+span{outline:3px solid var(--ink);outline-offset:3px}
 .hgrid{display:grid;gap:28px}
 .hgrid>*{min-width:0}
-@media (min-width:900px){.hgrid{grid-template-columns:1fr 1fr;align-items:center}.sp{flex:0 0 calc((100% - 14px)/2)}}
+@media (min-width:900px){.hgrid{grid-template-columns:1fr 1fr;align-items:center}}
 @media (max-width:899px){
 header{padding:18px 0 26px}
 .hl{display:contents}
@@ -103,23 +96,15 @@ body{padding-bottom:74px}
 <img class="logo" src="img/logo.png" alt="Surpriz Box">
 <p class="tag">Le plaisir d'offrir</p>
 <h1>Faites plaisir à vos proches avec une surprise sur mesure.</h1>
-<p>Spécialiste de l'organisation de surprises originales à Brazzaville. Nous préparons aussi vos événements avec la location de matériel, et les goodies personnalisés de votre entreprise.</p>
-<div class="ctas"><a class="btn" href="https://wa.me/242065447330?text=Bonjour%20Surpriz%20Box%2C%20je%20souhaite%20organiser%20une%20surprise.">Commander une surprise</a><a class="btn alt" href="#box">Voir nos box</a></div>
+<p>Panier, gâteau, fleurs, peluche, cadeau personnalisé, musiciens : nous préparons votre surprise et nous la livrons à Brazzaville.</p>
+<div class="ctas"><a class="btn" href="#composer">Composer ma surprise</a><a class="btn alt" href="#box">Voir les formules</a></div>
 </div>
-<aside id="offres" class="hr" aria-label="Offres du moment"><p class="eyebrow">Offres du moment</p>
-<div class="sprow">
-<figure class="sp"><img src="img/pack-evenement.jpg" alt="Pack Événement à 100 000 FCFA : 1 chapiteau, 50 chaises, 5 tables, livraison et montage compris, location 24 h. Membres REC 242 : 90 000 FCFA" loading="eager"><figcaption><strong>Pack Événement · 100 000 FCFA</strong><span>Chapiteau, 50 chaises, 5 tables. Livraison et montage compris.</span><a class="btn" href="https://wa.me/242065447330?text=Bonjour%2C%20je%20souhaite%20r%C3%A9server%20le%20Pack%20%C3%89v%C3%A9nement%20%28chapiteau%2C%2050%20chaises%2C%205%20tables%29.">Je le réserve</a></figcaption></figure>
-<figure class="sp"><img src="img/celebration-animation.jpg" alt="Célébration avec animation à 35 000 FCFA : gâteau d'anniversaire, animation avec musiciens, discours" loading="lazy"><figcaption><strong>Célébration avec animation · 35 000 FCFA</strong><span>Gâteau d'anniversaire, musiciens et discours.</span><a class="btn" href="https://wa.me/242065447330?text=Bonjour%2C%20je%20souhaite%20commander%20l%27offre%20C%C3%A9l%C3%A9bration%20avec%20animation%20%C3%A0%2035%20000%20FCFA.">Je la veux</a></figcaption></figure>
-<figure class="sp"><img src="img/offre-speciale.jpg" alt="Offre spéciale à 50 000 FCFA : gâteau d'anniversaire, portrait A3, animation avec musiciens" loading="lazy"><figcaption><strong>Offre spéciale · 50 000 FCFA</strong><span>Gâteau, portrait A3 et musiciens.</span><a class="btn" href="https://wa.me/242065447330?text=Bonjour%2C%20je%20souhaite%20commander%20l%27Offre%20sp%C3%A9ciale%20%C3%A0%2050%20000%20FCFA.">Je la veux</a></figcaption></figure>
-<figure class="sp"><img src="img/panier-surprise.jpg" alt="Offrez un panier surprise avec Surpriz Box" loading="lazy"><figcaption><strong>Panier surprise · dès 40 000 FCFA</strong><span>Fruits, sucreries, vin et animation.</span><a class="btn" href="https://wa.me/242065447330?text=Bonjour%2C%20je%20souhaite%20offrir%20un%20panier%20surprise.">Je le veux</a></figcaption></figure>
-</div>
-<div class="cnav"><button id="cprev" aria-label="Offre précédente">‹</button><div class="dots" id="cdots"></div><button id="cnext" aria-label="Offre suivante">›</button></div>
-</aside>
+<img class="hr hero" src="img/accueil-surprise.jpg" width="1155" height="984" alt="Panier cadeau, gâteau d'anniversaire, paquets et saxophoniste">
 </div></div></header>
 
 <section id="box"><div class="wrap">
-<h2>Nos box surprise</h2>
-<p class="lead">Choisissez votre box, nous nous occupons du reste : préparation, livraison et animation sur place.</p>
+<h2>Nos formules surprise</h2>
+<p class="lead">Choisissez votre formule, nous nous occupons du reste : préparation, livraison et animation sur place.</p>
 <div class="grid">
 <div class="card offer"><h3>Box 1</h3><p class="price">40 000 <small>FCFA</small></p><ul><li>1 panier d'assortiment de fruits et sucreries</li><li>1 bouteille de vin</li><li>Animation</li></ul><a class="btn" href="https://wa.me/242065447330?text=Bonjour%2C%20je%20souhaite%20commander%20la%20Box%201%20%C3%A0%2040%20000%20FCFA.">Commander</a></div>
 <div class="card offer"><h3>Box 2</h3><p class="price">60 000 <small>FCFA</small></p><ul><li>1 panier d'assortiment de fruits et sucreries</li><li>1 bouteille de vin</li><li>Animation</li><li>1 portrait ou 1 gâteau d'anniversaire</li></ul><a class="btn" href="https://wa.me/242065447330?text=Bonjour%2C%20je%20souhaite%20commander%20la%20Box%202%20%C3%A0%2060%20000%20FCFA.">Commander</a></div>
@@ -130,37 +115,27 @@ body{padding-bottom:74px}
 </div>
 </div></section>
 
-<section style="padding-top:0"><div class="wrap">
-<h2>Nos services</h2>
-<p class="lead">Touchez un service pour voir le détail.</p>
-<div class="acc">
-<details><summary>Organisation de surprises</summary><p>Des surprises originales et sur mesure, pour faire plaisir à un être cher.</p><ul><li>Anniversaire</li><li>Départ à la retraite</li><li>Demande en mariage</li><li>Annonce particulière</li><li>Fête des pères</li><li>Diplôme à fêter</li><li>Box et paniers cadeaux livrés</li><li>Animation avec musiciens</li></ul><a href="https://wa.me/242065447330?text=Bonjour%2C%20je%20souhaite%20organiser%20une%20surprise.">Organiser ma surprise</a></details>
-<details open><summary>Location de matériel de fête</summary><p>Tout le matériel pour vos fêtes et événements, livré sur place.</p><div class="card offer" style="margin:0 16px 14px"><span class="badge">Offre du moment</span><h3>Pack Événement</h3><p class="price">100 000 <small>FCFA</small></p><ul><li>1 chapiteau</li><li>50 chaises</li><li>5 tables</li><li>Livraison et montage compris</li><li>Location 24 h</li></ul><p><strong>Membres REC 242 : 90 000 FCFA</strong></p><a class="btn" style="margin:0;color:var(--yellow)" href="https://wa.me/242065447330?text=Bonjour%2C%20je%20souhaite%20r%C3%A9server%20le%20Pack%20%C3%89v%C3%A9nement%20%28chapiteau%2C%2050%20chaises%2C%205%20tables%29.">Réserver le pack</a></div><ul><li>Chapiteaux</li><li>Chaises</li><li>Tables</li><li>Faux gazon</li></ul><a href="https://wa.me/242065447330?text=Bonjour%2C%20je%20souhaite%20louer%20du%20mat%C3%A9riel%20pour%20un%20%C3%A9v%C3%A9nement.">Demander un devis de location</a></details>
-<details><summary>Goodies pour les entreprises</summary><p>Impression et livraison de goodies à vos couleurs, pour vos clients, vos équipes ou vos événements.</p><ul><li>Tasses personnalisées</li><li>T-shirts personnalisés</li><li>Coussins personnalisés</li><li>Portraits et cadres</li><li>Paniers cadeaux d'entreprise (fin d'année, clients, partenaires)</li></ul><a href="https://wa.me/242065447330?text=Bonjour%2C%20je%20souhaite%20un%20devis%20pour%20des%20goodies%20d%27entreprise.">Demander un devis goodies</a></details>
-</div>
-</div></section>
-
-<section class="tint"><div class="wrap">
-<h2>Préparez votre commande</h2>
-<p class="lead">Répondez à quelques questions. Votre demande arrive sur WhatsApp, déjà complète.</p>
+<section id="composer" class="tint"><div class="wrap">
+<h2>Composez votre surprise</h2>
+<p class="lead">Touchez tout ce qui vous plaît. Votre demande arrive sur WhatsApp, et nous vous répondons avec le prix.</p>
 <div class="devis">
-<label class="q"><span>Ce que vous voulez</span><select id="p"><option value="">Choisir</option><option>Box 1 (40 000 FCFA)</option><option>Box 2 (60 000 FCFA)</option><option>Box 3 (80 000 FCFA)</option><option>Célébration avec animation (35 000 FCFA)</option><option>Offre spéciale (50 000 FCFA)</option><option>Bouquet d'argent (dès 15 000 FCFA)</option><option>Surprise sur mesure</option><option>Pack Événement (100 000 FCFA)</option><option>Location de matériel de fête</option><option>Goodies pour mon entreprise</option></select></label>
-<label class="q"><span>L'occasion</span><select id="o"><option value="">Choisir</option><option>Anniversaire</option><option>Demande en mariage</option><option>Départ à la retraite</option><option>Diplôme</option><option>Fête des pères</option><option>Annonce particulière</option><option>Événement d'entreprise</option><option>Autre</option></select></label>
+<fieldset><legend>À offrir</legend><div class="chips"><label class="chip"><input type="checkbox" name="i" value="Panier de fruits et sucreries"><span>Panier de fruits et sucreries</span></label><label class="chip"><input type="checkbox" name="i" value="Bouteille de vin"><span>Bouteille de vin</span></label><label class="chip"><input type="checkbox" name="i" value="Gâteau d'anniversaire"><span>Gâteau d'anniversaire</span></label><label class="chip"><input type="checkbox" name="i" value="Bouquet d'argent"><span>Bouquet d'argent</span></label><label class="chip"><input type="checkbox" name="i" value="Bouquet de fleurs artificielles"><span>Bouquet de fleurs artificielles</span></label><label class="chip"><input type="checkbox" name="i" value="Peluche"><span>Peluche</span></label><label class="chip"><input type="checkbox" name="i" value="Boîte cadeau"><span>Boîte cadeau</span></label></div></fieldset><fieldset><legend>À personnaliser (nom, photo, message)</legend><div class="chips"><label class="chip"><input type="checkbox" name="i" value="Portrait (personnalisé)"><span>Portrait</span></label><label class="chip"><input type="checkbox" name="i" value="T-shirt (personnalisé)"><span>T-shirt</span></label><label class="chip"><input type="checkbox" name="i" value="Casquette (personnalisé)"><span>Casquette</span></label><label class="chip"><input type="checkbox" name="i" value="Tasse (personnalisé)"><span>Tasse</span></label><label class="chip"><input type="checkbox" name="i" value="Coussin (personnalisé)"><span>Coussin</span></label><label class="chip"><input type="checkbox" name="i" value="Collier (personnalisé)"><span>Collier</span></label><label class="chip"><input type="checkbox" name="i" value="Carte de vœux (personnalisé)"><span>Carte de vœux</span></label><label class="chip"><input type="checkbox" name="i" value="Autre objet (personnalisé)"><span>Autre objet</span></label></div></fieldset><fieldset><legend>Animation</legend><div class="chips"><label class="chip"><input type="checkbox" name="i" value="Animation avec musiciens"><span>Musiciens</span></label><label class="chip"><input type="checkbox" name="i" value="Discours"><span>Discours</span></label><label class="chip"><input type="checkbox" name="i" value="Bombe surprise à confettis"><span>Bombe surprise à confettis</span></label></div></fieldset><fieldset><legend>L'occasion</legend><div class="chips"><label class="chip"><input type="radio" name="o" value="Anniversaire"><span>Anniversaire</span></label><label class="chip"><input type="radio" name="o" value="Demande en mariage"><span>Demande en mariage</span></label><label class="chip"><input type="radio" name="o" value="Départ à la retraite"><span>Départ à la retraite</span></label><label class="chip"><input type="radio" name="o" value="Diplôme"><span>Diplôme</span></label><label class="chip"><input type="radio" name="o" value="Fête des pères"><span>Fête des pères</span></label><label class="chip"><input type="radio" name="o" value="Annonce particulière"><span>Annonce particulière</span></label><label class="chip"><input type="radio" name="o" value="Autre occasion"><span>Autre occasion</span></label></div></fieldset>
 <label class="q"><span>Date souhaitée</span><input id="d" type="date"></label>
 <label class="q"><span>Quartier de livraison</span><input id="l" type="text" placeholder="Ex. : Moungali, Bacongo, Talangaï…"></label>
-<a class="btn" id="go" href="#">Envoyer ma demande</a>
+<label class="q"><span>Votre idée (facultatif)</span><input id="n" type="text" placeholder="Ex. : surprise au bureau à midi"></label>
+<a class="btn" id="go" href="#composer">Envoyer ma demande</a>
 <p id="msg" role="status"></p>
 </div>
 </div></section>
 
 <section><div class="wrap">
-<h2>Nos réalisations</h2>
-<p class="lead">Paniers, box et moments de bonheur préparés par Surpriz Box.</p>
+<h2>Nos surprises en images</h2>
+<p class="lead">Paniers, box, gâteaux et animations signés Surpriz Box.</p>
 <div class="gal">
 <img src="img/surprise-sur-mesure.jpg" alt="Une femme découvre sa surprise Surpriz Box" loading="lazy">
-<img src="img/nos-box.jpg" alt="Les box surprise de Surpriz Box" loading="lazy">
-<img src="img/evenements-surprise.jpg" alt="Spécialiste d'organisation d'événements surprises au Congo" loading="lazy">
-<img src="img/panier.jpg" alt="Panier cadeau avec champagne et douceurs" loading="lazy">
+<img src="img/panier-surprise-affiche.jpg" alt="Offrez un panier surprise avec Surpriz Box" loading="lazy">
+<img src="img/celebration-animation.jpg" alt="Célébration avec animation à 35 000 FCFA" loading="lazy">
+<img src="img/offre-speciale.jpg" alt="Offre spéciale à 50 000 FCFA" loading="lazy">
 </div>
 </div></section>
 
@@ -170,18 +145,27 @@ body{padding-bottom:74px}
 <div><strong>Sur mesure</strong><span>Chaque surprise est pensée pour la personne qui la reçoit.</span></div>
 <div><strong>Tout compris</strong><span>Préparation, livraison et animation : vous n'avez rien à gérer.</span></div>
 <div><strong>Discrétion</strong><span>Nous gardons le secret jusqu'au grand moment.</span></div>
-<div><strong>Pour les particuliers et les entreprises</strong><span>Surprises, matériel de fête et goodies au même endroit.</span></div>
+<div><strong>Avec de la musique</strong><span>Des musiciens et un discours pour marquer le moment.</span></div>
 </div>
 </div></section>
 
 <section style="padding-top:0"><div class="wrap">
 <h2>Comment ça se passe</h2>
 <ol class="steps">
-<li>Vous choisissez une box ou vous nous décrivez votre idée.</li>
+<li>Vous choisissez une formule ou vous composez votre surprise.</li>
 <li>Vous nous écrivez sur WhatsApp avec la date, l'heure et le lieu.</li>
 <li>Nous confirmons la commande et les détails avec vous.</li>
 <li>Le jour J, nous livrons la surprise et l'animation sur place.</li>
 </ol>
+</div></section>
+
+<section class="tint"><div class="wrap">
+<h2>Nous proposons aussi</h2>
+<p class="lead">Pour vos fêtes et votre entreprise. Touchez un service pour voir le détail.</p>
+<div class="acc">
+<details><summary>Location de matériel de fête</summary><p>Tout le matériel pour vos fêtes et événements, livré sur place.</p><div class="card offer" style="margin:0 16px 14px"><span class="badge">Offre du moment</span><h3>Pack Événement</h3><p class="price">100 000 <small>FCFA</small></p><ul><li>1 chapiteau</li><li>50 chaises</li><li>5 tables</li><li>Livraison et montage compris</li><li>Location 24 h</li></ul><p><strong>Membres REC 242 : 90 000 FCFA</strong></p><a class="btn" style="margin:0;color:var(--yellow)" href="https://wa.me/242065447330?text=Bonjour%2C%20je%20souhaite%20r%C3%A9server%20le%20Pack%20%C3%89v%C3%A9nement%20%28chapiteau%2C%2050%20chaises%2C%205%20tables%29.">Réserver le pack</a></div><ul><li>Chapiteaux</li><li>Chaises</li><li>Tables</li><li>Faux gazon</li></ul><a href="https://wa.me/242065447330?text=Bonjour%2C%20je%20souhaite%20louer%20du%20mat%C3%A9riel%20pour%20un%20%C3%A9v%C3%A9nement.">Demander un devis de location</a></details>
+<details><summary>Goodies pour les entreprises</summary><p>Impression et livraison de goodies à vos couleurs, pour vos clients, vos équipes ou vos événements.</p><ul><li>Tasses personnalisées</li><li>T-shirts personnalisés</li><li>Coussins personnalisés</li><li>Portraits et cadres</li><li>Paniers cadeaux d'entreprise (fin d'année, clients, partenaires)</li></ul><a href="https://wa.me/242065447330?text=Bonjour%2C%20je%20souhaite%20un%20devis%20pour%20des%20goodies%20d%27entreprise.">Demander un devis goodies</a></details>
+</div>
 </div></section>
 
 <footer><div class="wrap">
@@ -197,28 +181,16 @@ body{padding-bottom:74px}
 <script>
 (function(){
 var go=document.getElementById("go"),msg=document.getElementById("msg");
-function val(id){return document.getElementById(id).value}
+function val(id){return document.getElementById(id).value.trim()}
 go.addEventListener("click",function(e){
-var p=val("p");
-if(!p){e.preventDefault();msg.textContent="Choisissez d'abord ce que vous voulez.";return}
+var it=[].map.call(document.querySelectorAll('input[name=i]:checked'),function(x){return x.value}),n=val("n");
+if(!it.length&&!n){e.preventDefault();msg.textContent="Touchez au moins un élément, ou décrivez votre idée.";return}
 msg.textContent="";
-var d=val("d");if(d){var x=d.split("-");d=x[2]+"/"+x[1]+"/"+x[0]}
-var t="Bonjour Surpriz Box, je souhaite commander :\n- "+p+"\n- Occasion : "+(val("o")||"à préciser")+"\n- Date : "+(d||"à préciser")+"\n- Quartier : "+(val("l")||"à préciser");
+var o=document.querySelector('input[name=o]:checked'),d=val("d");
+if(d){var x=d.split("-");d=x[2]+"/"+x[1]+"/"+x[0]}
+var t="Bonjour Surpriz Box, je souhaite composer une surprise :\n"+it.map(function(x){return "- "+x+"\n"}).join("")+(n?"Mon idée : "+n+"\n":"")+"Occasion : "+(o?o.value:"à préciser")+"\nDate : "+(d||"à préciser")+"\nQuartier : "+(val("l")||"à préciser")+"\nQuel est le prix ?";
 go.href="https://wa.me/242065447330?text="+encodeURIComponent(t);
 });
-})();
-(function(){
-var row=document.querySelector('#offres .sprow');if(!row)return;
-var cards=row.querySelectorAll('.sp'),dots=document.getElementById('cdots'),pv=document.getElementById('cprev'),nx=document.getElementById('cnext');
-function per(){return window.innerWidth>=900?2:1}
-function pages(){return Math.max(1,cards.length-per()+1)}
-function step(){return cards[1]?cards[1].offsetLeft-cards[0].offsetLeft:row.clientWidth}
-function cur(){return Math.round(row.scrollLeft/step())}
-function draw(){var n=pages(),c=Math.min(cur(),n-1);dots.innerHTML='';for(var i=0;i<n;i++){var d=document.createElement('i');if(i===c)d.className='on';dots.appendChild(d)}pv.disabled=c<=0;nx.disabled=c>=n-1}
-pv.onclick=function(){row.scrollBy({left:-step(),behavior:'smooth'})};
-nx.onclick=function(){row.scrollBy({left:step(),behavior:'smooth'})};
-row.addEventListener('scroll',function(){clearTimeout(row._t);row._t=setTimeout(draw,60)});
-window.addEventListener('resize',draw);draw();
 })();
 </script>
 </body>
